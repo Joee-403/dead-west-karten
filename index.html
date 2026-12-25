@@ -27,6 +27,7 @@ header p{max-width:560px;margin:auto;color:#f3e2c4}
 .card b{font:700 18px var(--serif)}
 .tag{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:5px 8px;border-radius:6px;background:#2f7a42;color:#fff}
 .tag.old{background:#f0a030;color:#1b1612}
+.tag.myth{background:#7b4fc9;margin-left:6px}
 dialog{margin:auto;width:min(920px,94vw);max-height:92vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:auto}
 dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 .head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -57,7 +58,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;font
 <header>
 <div class="eyebrow">Dead West 1912</div>
 <h1>Legendary-Karten</h1>
-<p>Alle zwölf legendären Tiere auf einen Blick. Klick auf ein Tier, um die Karte groß zu sehen.</p>
+<p>Elf Legendarys und ein Mythical, der Dawn Bison, auf einen Blick. Klick auf ein Tier, um die Karte groß zu sehen.</p>
 <svg viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V46L90 40L130 14H230L262 40L420 50L560 34L600 36L660 52L820 44L868 8H952L975 24H1010L1050 44L1200 36V64Z"/></svg>
 </header>
 <main class="wrap">
@@ -109,7 +110,8 @@ const $=i=>document.getElementById(i),old=a=>a[3].startsWith("ALTE");
 let W={};fetch("werte.json?"+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{W=j;if(cur)values()}).catch(()=>{});
 const values=()=>{const w=W[cur]||{};$("hp").textContent=w.leben||"noch unbekannt";$("val").textContent=w.geld||"noch unbekannt"};
 let cur="",f="all";
-const badge=(el,a)=>{el.textContent=old(a)?"ALT":"NEU";el.className=old(a)?"tag old":"tag"};
+const badge=(el,a)=>{el.textContent=old(a)?"ALT":"NEU";el.className=old(a)?"tag old":"tag";
+if(a[0]==="bison"){el.textContent="MYTHICAL";el.className="tag myth"}};
 function show(a){cur=a[0];$("name").textContent=a[1];badge($("tag"),a);$("info").textContent=a[3];
 $("map").src=a[0]+".png";$("map").alt="Karte "+a[1];$("map").className=old(a)?"old":"";
 values();$("dlg").showModal()}
