@@ -5,51 +5,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dead West 1912 Legendary-Karten</title>
 <style>
-:root{--bg:#1b1612;--card:#27201a;--ink:#f1e6d2;--mut:#b3a58c;--acc:#d99a3d;--line:#453a2e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-.wrap{max-width:980px;margin:auto;padding:20px 16px}
-h1,h2{font-family:Georgia,serif;margin:0 0 6px;color:var(--acc)}
-.mut{color:var(--mut)}
-.grid{display:grid;grid-template-columns:230px 1fr;gap:16px;margin-top:16px}
-nav{display:flex;flex-direction:column;gap:6px}
-nav button{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
-nav button[aria-current=true]{border-color:var(--acc);background:#3a2c1b}
-.tag{display:inline-block;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:#2f6b3a;color:#fff;vertical-align:middle}
+:root{--bg:#14100d;--card:#201913;--ink:#f3e9d6;--mut:#b5a58a;--acc:#e0a243;--line:#3d3126;--serif:Rockwell,"Roboto Slab",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif;min-height:100vh}
+header{position:relative;text-align:center;padding:56px 16px 92px;overflow:hidden;background:radial-gradient(circle at 50% 100%,#f0b355 0,#b4582a 22%,#4a2318 48%,#14100d 82%)}
+header svg{position:absolute;left:0;bottom:-1px;width:100%;height:64px;fill:var(--bg)}
+.eyebrow{letter-spacing:.35em;font-size:13px;color:#f6d9a6;text-transform:uppercase}
+h1{font:700 clamp(36px,7vw,68px)/1.1 var(--serif);text-shadow:0 4px 0 #0006;margin:8px 0}
+header p{max-width:560px;margin:auto;color:#f3e2c4}
+.wrap{max-width:1080px;margin:auto;padding:0 16px 48px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.chip{font:600 14px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14100d}
+#q{margin-left:auto;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-width:200px;flex:0 1 260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card[hidden]{display:none}
+.card{display:block;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 14px 30px #0008}
+.card img{display:block;width:100%;height:160px;object-fit:cover}
+.card div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px}
+.card b{font:700 18px var(--serif)}
+.tag{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:5px 8px;border-radius:6px;background:#2f7a42;color:#fff}
 .tag.old{background:#f0a030;color:#1b1612}
-nav .tag{float:right;margin-top:2px}
-h2 .tag{margin-left:8px}
+dialog{margin:auto;width:min(920px,94vw);max-height:92vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:auto}
+dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h2{font:700 28px var(--serif);color:var(--acc)}
+.x{margin-left:auto;font-size:22px;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:38px;height:38px;cursor:pointer}
+#info{color:var(--mut);margin-top:4px}
+#map{display:block;max-width:100%;max-height:60vh;margin:16px auto;border-radius:10px;cursor:zoom-in}
 #map.old{border:4px solid #f0a030}
-.legend{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
-main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-#map{width:100%;border-radius:8px;margin:12px 0;cursor:zoom-in;display:block}
-.none{border:1px dashed var(--line);border-radius:8px;padding:48px 16px;text-align:center;margin:12px 0}
+#map.big{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+.scroll{overflow:auto}
 .f{display:flex;gap:12px;flex-wrap:wrap}
-label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);flex:1 1 160px}
-input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);flex:1 1 180px}
+.val{flex:1 1 180px;font-size:13px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.val strong{display:block;font:700 20px var(--serif);color:var(--ink)}
+footer a{color:var(--acc)}
+label input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px}
+.small{font-size:13px;color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){#q{margin-left:0;flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header>
+<div class="eyebrow">Dead West 1912</div>
 <h1>Legendary-Karten</h1>
-<div class="mut">Dead West 1912 · Stand 25.12.2026, aus dem Hunting-Thread im Discord. Fundorte sind Spielermeldungen und nicht geprüft.</div>
-<div class="legend"><span><span class="tag">NEU</span> Meldung nach dem Update (ab 23.12.)</span><span><span class="tag old">ALT</span> Karte von vor dem Update, kann falsch sein</span></div>
-<div class="grid">
-<nav id="nav"></nav>
-<main>
-<h2><span id="name"></span><span id="tag" class="tag"></span></h2>
-<div id="info" class="mut"></div>
-<img id="map" alt="" hidden>
-<div id="none" class="none mut" hidden>Noch keine Karte gesammelt.</div>
-<div class="f">
-<label>Lebenspunkte<input id="hp" placeholder="noch unbekannt"></label>
-<label>Verkaufswert ($)<input id="val" placeholder="noch unbekannt"></label>
+<p>Alle zwölf legendären Tiere auf einen Blick. Klick auf ein Tier, um die Karte groß zu sehen.</p>
+<svg viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V46L90 40L130 14H230L262 40L420 50L560 34L600 36L660 52L820 44L868 8H952L975 24H1010L1050 44L1200 36V64Z"/></svg>
+</header>
+<main class="wrap">
+<div class="bar">
+<button class="chip" data-f="all" aria-pressed="true">Alle</button>
+<button class="chip" data-f="neu" aria-pressed="false">Neu (ab 23.12.)</button>
+<button class="chip" data-f="alt" aria-pressed="false">Alt (vor dem Update)</button>
+<input id="q" type="search" placeholder="Tier suchen …" aria-label="Tier suchen">
 </div>
-<p class="mut" style="font-size:13px">Deine Einträge bleiben nur in diesem Browser gespeichert.</p>
+<div class="grid" id="grid"></div>
 </main>
+<footer>Stand 25.12.2026 · aus Spielermeldungen, nicht geprüft · Alte Karten können falsch sein · Fan-Seite, nicht offiziell<br><a href="https://github.com/Joee-403/dead-west-karten/edit/main/werte.json" target="_blank" rel="noopener">Admin: Werte bearbeiten</a></footer>
+<dialog id="dlg">
+<div class="head"><h2 id="name"></h2><span id="tag"></span><button class="x" id="x" aria-label="Schließen">×</button></div>
+<div id="info"></div>
+<div class="scroll"><img id="map" alt=""></div>
+<div class="f">
+<div class="val">Lebenspunkte<strong id="hp"></strong></div>
+<div class="val">Verkaufswert ($)<strong id="val"></strong></div>
 </div>
-</div>
+<p class="small">Klick auf die Karte zum Vergrößern.</p>
+</dialog>
 <script>
 const A=[
 ["ironhide","Old Ironhide",1,"Bär. Meldung vom 24.12.: „might need to check that again though“, also unsicher."],
@@ -64,17 +90,23 @@ const A=[
 ["devil","Dust Devil",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen."],
 ["mossjaw","Old Mossjaw",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen."],
 ["bull","Pale Bull",1,"Meldung vom 24.12., nahe Kettle Quarry."]];
-const $=i=>document.getElementById(i),K="dw1912";
-let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-let cur="ironhide";
-function show(id){cur=id;const a=A.find(x=>x[0]===id);$("name").textContent=a[1];const o=a[3].startsWith("ALTE");$("tag").textContent=o?"ALT":"NEU";$("tag").className=o?"tag old":"tag";$("map").className=o?"old":"";$("info").textContent=a[3];
-$("map").hidden=!a[2];$("none").hidden=!!a[2];if(a[2]){$("map").src=id+".png";$("map").alt="Karte "+a[1]}
-for(const f of["hp","val"])$(f).value=(S[id]||{})[f]||"";
-for(const b of $("nav").children)b.setAttribute("aria-current",b.dataset.id===id)}
-for(const a of A){const b=document.createElement("button");b.dataset.id=a[0];b.textContent=a[1];const s=document.createElement("span"),o=a[3].startsWith("ALTE");s.className=o?"tag old":"tag";s.textContent=o?"ALT":"NEU";b.append(s);b.onclick=()=>show(a[0]);$("nav").append(b)}
-for(const f of["hp","val"])$(f).oninput=e=>{(S[cur]=S[cur]||{})[f]=e.target.value;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
-$("map").onclick=()=>$("map").requestFullscreen?.().catch(()=>{});
-show(cur);
+const $=i=>document.getElementById(i),old=a=>a[3].startsWith("ALTE");
+let W={};fetch("werte.json?"+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{W=j;if(cur)values()}).catch(()=>{});
+const values=()=>{const w=W[cur]||{};$("hp").textContent=w.leben||"noch unbekannt";$("val").textContent=w.geld||"noch unbekannt"};
+let cur="",f="all";
+const badge=(el,a)=>{el.textContent=old(a)?"ALT":"NEU";el.className=old(a)?"tag old":"tag"};
+function show(a){cur=a[0];$("name").textContent=a[1];badge($("tag"),a);$("info").textContent=a[3];
+$("map").src=a[0]+".png";$("map").alt="Karte "+a[1];$("map").className=old(a)?"old":"";
+values();$("dlg").showModal()}
+for(const a of A){const b=document.createElement("button");b.className="card";b.id="c-"+a[0];
+const i=document.createElement("img");i.src=a[0]+".png";i.alt="";i.loading="lazy";
+const d=document.createElement("div"),n=document.createElement("b"),t=document.createElement("span");n.textContent=a[1];badge(t,a);d.append(n,t);b.append(i,d);b.onclick=()=>show(a);$("grid").append(b)}
+function apply(){const q=$("q").value.toLowerCase();for(const a of A)$("c-"+a[0]).hidden=!(a[1].toLowerCase().includes(q)&&(f==="all"||(f==="alt")===old(a)))}
+for(const c of document.querySelectorAll(".chip"))c.onclick=()=>{f=c.dataset.f;for(const o of document.querySelectorAll(".chip"))o.setAttribute("aria-pressed",o===c);apply()};
+$("q").oninput=apply;
+$("map").onclick=()=>$("map").classList.toggle("big");
+$("x").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
 </script>
 </body>
 </html>
