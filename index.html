@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead West 1912 Legendary-Karten</title>
+<style>
+:root{--bg:#1b1612;--card:#27201a;--ink:#f1e6d2;--mut:#b3a58c;--acc:#d99a3d;--line:#453a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:20px 16px}
+h1,h2{font-family:Georgia,serif;margin:0 0 6px;color:var(--acc)}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:230px 1fr;gap:16px;margin-top:16px}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+nav button[aria-current=true]{border-color:var(--acc);background:#3a2c1b}
+.tag{display:inline-block;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:#2f6b3a;color:#fff;vertical-align:middle}
+.tag.old{background:#f0a030;color:#1b1612}
+nav .tag{float:right;margin-top:2px}
+h2 .tag{margin-left:8px}
+#map.old{border:4px solid #f0a030}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+#map{width:100%;border-radius:8px;margin:12px 0;cursor:zoom-in;display:block}
+.none{border:1px dashed var(--line);border-radius:8px;padding:48px 16px;text-align:center;margin:12px 0}
+.f{display:flex;gap:12px;flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);flex:1 1 160px}
+input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Legendary-Karten</h1>
+<div class="mut">Dead West 1912 · Stand 25.12.2026, aus dem Hunting-Thread im Discord. Fundorte sind Spielermeldungen und nicht geprüft.</div>
+<div class="legend"><span><span class="tag">NEU</span> Meldung nach dem Update (ab 23.12.)</span><span><span class="tag old">ALT</span> Karte von vor dem Update, kann falsch sein</span></div>
+<div class="grid">
+<nav id="nav"></nav>
+<main>
+<h2><span id="name"></span><span id="tag" class="tag"></span></h2>
+<div id="info" class="mut"></div>
+<img id="map" alt="" hidden>
+<div id="none" class="none mut" hidden>Noch keine Karte gesammelt.</div>
+<div class="f">
+<label>Lebenspunkte<input id="hp" placeholder="noch unbekannt"></label>
+<label>Verkaufswert ($)<input id="val" placeholder="noch unbekannt"></label>
+</div>
+<p class="mut" style="font-size:13px">Deine Einträge bleiben nur in diesem Browser gespeichert.</p>
+</main>
+</div>
+</div>
+<script>
+const A=[
+["ironhide","Old Ironhide",1,"Bär. Meldung vom 24.12.: „might need to check that again though“, also unsicher."],
+["bison","Dawn Bison",1,"Meldung vom 25.12.: „around here“, also nur ungefähr. Ob Legendary oder Mythic, ist nicht bestätigt."],
+["bristleback","Bristleback",1,"Meldung vom 23.12."],
+["widow","Pale Widow",1,"Meldung vom 23.12."],
+["windrunner","Windrunner",1,"Meldung vom 23.12."],
+["whitecap","King of Whitecap",1,"Meldung vom 23.12."],
+["coalback","Coalback",1,"Meldung vom 23.12. Die Karte ist nur ein Ausschnitt."],
+["silvertip","Silvertip",1,"ALTE Karte (30.11., vor dem Update), Stand kann abweichen. Laut Meldung variiert der Spawn, aber immer nahe Whitecap Lookout."],
+["hart","Gilded Hart",1,"Meldung vom 24.12., zwischen Kestrel Lake und Lake Ashwater."],
+["devil","Dust Devil",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen."],
+["mossjaw","Old Mossjaw",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen."],
+["bull","Pale Bull",1,"Meldung vom 24.12., nahe Kettle Quarry."]];
+const $=i=>document.getElementById(i),K="dw1912";
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let cur="ironhide";
+function show(id){cur=id;const a=A.find(x=>x[0]===id);$("name").textContent=a[1];const o=a[3].startsWith("ALTE");$("tag").textContent=o?"ALT":"NEU";$("tag").className=o?"tag old":"tag";$("map").className=o?"old":"";$("info").textContent=a[3];
+$("map").hidden=!a[2];$("none").hidden=!!a[2];if(a[2]){$("map").src=id+".png";$("map").alt="Karte "+a[1]}
+for(const f of["hp","val"])$(f).value=(S[id]||{})[f]||"";
+for(const b of $("nav").children)b.setAttribute("aria-current",b.dataset.id===id)}
+for(const a of A){const b=document.createElement("button");b.dataset.id=a[0];b.textContent=a[1];const s=document.createElement("span"),o=a[3].startsWith("ALTE");s.className=o?"tag old":"tag";s.textContent=o?"ALT":"NEU";b.append(s);b.onclick=()=>show(a[0]);$("nav").append(b)}
+for(const f of["hp","val"])$(f).oninput=e=>{(S[cur]=S[cur]||{})[f]=e.target.value;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+$("map").onclick=()=>$("map").requestFullscreen?.().catch(()=>{});
+show(cur);
+</script>
+</body>
+</html>
