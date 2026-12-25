@@ -47,6 +47,10 @@ label input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid 
 footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;font-size:13px;color:var(--mut)}
 @media(max-width:600px){#q{margin-left:0;flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+.guide{margin-top:40px}.guide h2{font-family:var(--serif)}.guide a{color:var(--acc)}
+.guide details{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.guide summary{cursor:pointer;font-weight:700}.guide li{margin:4px 0}
+.guide table{border-collapse:collapse;width:100%}.guide th,.guide td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}.guide th{width:30%}
 </style>
 </head>
 <body>
@@ -64,6 +68,17 @@ footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;font
 <input id="q" type="search" placeholder="Tier suchen …" aria-label="Tier suchen">
 </div>
 <div class="grid" id="grid"></div>
+<section class="guide">
+<h2>Jagd-Guide</h2>
+<p>Kurz zusammengefasst nach dem Community-Guide „The Art of Hunting“. Nicht selbst geprüft. <a href="https://docs.google.com/document/d/1WK4_AKD7uhGQm_xPJ4yahqX4kfL3Cxi0Eq1xx4m1K5E/edit" target="_blank" rel="noopener noreferrer">Originaldokument mit Bildern öffnen (Englisch)</a></p>
+<details open><summary>Waffen und Munition</summary><ul><li>Kleines Wild: Revolver, Pistolen, Repetierer</li><li>Mittleres Wild: Gewehre und Schrotflinten</li><li>Großes Wild: Weitschussgewehre und Bögen</li><li>Munition mit viel Wucht nehmen (Express, High Velocity, explosiv), keine Vermit-Munition</li></ul></details>
+<details><summary>So läuft die Jagd</summary><ul><li>Erst einschätzen, ob kleines, mittleres oder großes Wild, dann die Waffe wählen</li><li>Tagsüber fliehen die meisten, vor allem passive Tiere</li><li>Nachts wird es für den Jäger gefährlich</li><li>Zur Morgendämmerung können am richtigen Ort Mythicals auftauchen</li><li>Qualität der Felle: „perfect“ und darunter, sie bestimmt stark den Preis</li></ul></details>
+<details><summary>Mythicals erfolgreich jagen</summary><ul><li>Geduld: Es kann Stunden dauern</li><li>Rennt eines weg, ist die Jagd noch nicht verloren</li><li>Am Ende seiner Fluchtstrecke sieht es kurz normal aus. Ruhig weiter nähern, dann erscheint es wieder als Mythical</li><li>Auf Störungen achten, zum Beispiel Banditen</li></ul></details>
+<details><summary>Tipps</summary><ul><li>Vor dem Angriff ducken</li><li>Ruhig zielen und Abstand halten</li><li>Auf den richtigen Moment warten und die Umgebung im Blick behalten</li><li>Nachts kann der Jäger selbst zur Beute werden</li></ul></details>
+<details><summary>Preis und Qualität</summary><p>Wie viel ein Fell bringt, hängt vom Schaden der Waffe, der Zahl der Treffer und etwas Glück ab. Wenige Schüsse sind besser.</p></details>
+<details><summary>Legendary Animals nach Gebiet</summary><table><tr><th>Whitecap Range</th><td>Ironhide (Bär, Mirror Tarn): sehr aggressiv, nimm Verbände mit.<br>Silvertip (Fuchs, Whitecap Lookout, Westseite): gut versteckt.<br>King of Whitecap (Elch, Hochlagen).</td></tr><tr><th>Hollow Pines</th><td>Gilded Hart (Hirsch, Lake Ashwater): glänzendes Fell.<br>Coalback (Wolf, tiefe Wiesen): größer und stärker als sein Rudel.</td></tr><tr><th>Port Merrin</th><td>Bristleback (Wildschwein, Cape Merrin Light): sehr zäh.<br>Old Mossjaw (Krokodil, Mirewater Bayou): Abstand halten, er beißt hart.</td></tr><tr><th>Kettle Plains</th><td>Pale Bull (Stier, offene Felder): riesig und stark, bringt gutes Geld.</td></tr><tr><th>Dry Ridge</th><td>Dust Devil (Kojote, oberhalb der Minen).</td></tr><tr><th>Red Mesa</th><td>Pale Widow (Goosenecks): nach dem ersten Schuss schnell fertig machen oder wegrennen.<br>Windrunner (Hollow Seam): flieht blitzschnell.</td></tr></table></details>
+<details><summary>Mythicals</summary><ul><li>Zeiten: Nacht (19–0 Uhr), Mitternacht (0–5 Uhr), Morgendämmerung (5–9 Uhr)</li><li>Regen oder Schnee können ebenfalls ein Mythical spawnen lassen</li><li>Chance laut Guide 6,6 %, sie addiert sich nicht</li><li>Sie fliehen: nicht hinterherrennen oder reiten, den leuchtenden Spuren ruhig folgen</li><li>Der erste Schuss muss sitzen</li></ul><table><tr><th>Moon Stag</th><td>Hochwiesen der Whitecap, unterhalb der Wasserfälle und beim Tarn</td></tr><tr><th>Lantern Wolf</th><td>Wälder hinter der Trappers Cabin, Grey Elders, tiefe Nordwälder</td></tr><tr><th>Ghostlight Bear</th><td>Smoking Terrace, hohe Whitecap, Wälder unterhalb der Hütte</td></tr><tr><th>Mist Cat</th><td>Devils Palm, Rand der Narrows, Hügel bei der alten Mine</td></tr><tr><th>Dawn Bison</th><td>Offenes Kettle um den Sentinel, Old Cottonwood, am Rand</td></tr></table></details>
+</section>
 </main>
 <footer>Stand 25.12.2026 · aus Spielermeldungen, nicht geprüft · Alte Karten können falsch sein · Fan-Seite, nicht offiziell<br><a href="https://github.com/Joee-403/dead-west-karten/edit/main/werte.json" target="_blank" rel="noopener">Admin: Werte bearbeiten</a></footer>
 <dialog id="dlg">
@@ -78,18 +93,18 @@ footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;font
 </dialog>
 <script>
 const A=[
-["ironhide","Old Ironhide",1,"Bär. Meldung vom 24.12.: „might need to check that again though“, also unsicher."],
-["bison","Dawn Bison",1,"Meldung vom 25.12.: „around here“, also nur ungefähr. Ob Legendary oder Mythic, ist nicht bestätigt."],
-["bristleback","Bristleback",1,"Meldung vom 23.12."],
-["widow","Pale Widow",1,"Meldung vom 23.12."],
-["windrunner","Windrunner",1,"Meldung vom 23.12."],
-["whitecap","King of Whitecap",1,"Meldung vom 23.12."],
-["coalback","Coalback",1,"Meldung vom 23.12. Die Karte ist nur ein Ausschnitt."],
-["silvertip","Silvertip",1,"ALTE Karte (30.11., vor dem Update), Stand kann abweichen. Laut Meldung variiert der Spawn, aber immer nahe Whitecap Lookout."],
-["hart","Gilded Hart",1,"Meldung vom 24.12., zwischen Kestrel Lake und Lake Ashwater."],
-["devil","Dust Devil",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen."],
-["mossjaw","Old Mossjaw",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen."],
-["bull","Pale Bull",1,"Meldung vom 24.12., nahe Kettle Quarry."]];
+["ironhide","Old Ironhide",1,"Bär. Meldung vom 24.12.: „might need to check that again though“, also unsicher. Ort laut Guide: Mirror Tarn (Whitecap Range). Jagd-Tipp: Extrem aggressiv und stark. Sobald er dich bemerkt, bleibt wenig Zeit zum Zurückweichen. Verbände mitnehmen."],
+["bison","Dawn Bison",1,"Meldung vom 25.12.: „around here“, also nur ungefähr. Laut Guide ist er ein Mythical. Ort laut Guide: offenes Kettle um den Sentinel, Old Cottonwood und am Rand. Jagd-Tipp: Mythical: kämpft nicht, sondern flieht. Nicht hinrennen, sonst wird er zu Nebel. Ruhig nähern."],
+["bristleback","Bristleback",1,"Meldung vom 23.12. Ort laut Guide: Cape Merrin Light. Jagd-Tipp: Sehr zäh."],
+["widow","Pale Widow",1,"Meldung vom 23.12. Ort laut Guide: The Goosenecks / lange Brücke. Jagd-Tipp: Beißt stärker als ihre normalen Artgenossen. Nach dem ersten Treffer schnell erledigen oder weglaufen."],
+["windrunner","Windrunner",1,"Meldung vom 23.12. Ort laut Guide: The Hollow Seam. Jagd-Tipp: Sehr schnell und bei Alarm sofort weg. Soll auch oben am Red Mesa Lookout ruhen."],
+["whitecap","King of Whitecap",1,"Meldung vom 23.12. Ort laut Guide: Hochlagen der Whitecap Range. Jagd-Tipp: Sehr starker Elch in den verschneiten Höhenlagen."],
+["coalback","Coalback",1,"Meldung vom 23.12. Die Karte ist nur ein Ausschnitt. Ort laut Guide: tiefe Wiesen der Hollow Pines. Jagd-Tipp: Größer und stärker als sein Rudel und sehr aggressiv."],
+["silvertip","Silvertip",1,"ALTE Karte (30.11., vor dem Update), Stand kann abweichen. Laut Meldung variiert der Spawn, aber immer nahe Whitecap Lookout. Ort laut Guide: Whitecap Lookout. Jagd-Tipp: Versteckt sich gut und entkommt Jägern leicht."],
+["hart","Gilded Hart",1,"Meldung vom 24.12., zwischen Kestrel Lake und Lake Ashwater. Ort laut Guide: Lake Ashwater. Jagd-Tipp: Fällt durch glänzendes Fell auf. Nicht nur staunen, sondern schießen."],
+["devil","Dust Devil",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen. Ort laut Guide: Ebenen oberhalb der Minen (Dry Ridge). Jagd-Tipp: Ungewöhnlich schlauer Kojote."],
+["mossjaw","Old Mossjaw",1,"ALTE Karte (29.11., vor dem Update), Stand kann abweichen. Ort laut Guide: Mirewater Bayou. Jagd-Tipp: Bewegt sich kaum, beißt aber sehr hart. Unbedingt Abstand halten."],
+["bull","Pale Bull",1,"Meldung vom 24.12., nahe Kettle Quarry. Ort laut Guide: offene Felder (Kettle Plains). Jagd-Tipp: Riesig und sehr widerstandsfähig. Aufs Auge zielen und mit vielen Schüssen rechnen."]];
 const $=i=>document.getElementById(i),old=a=>a[3].startsWith("ALTE");
 let W={};fetch("werte.json?"+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{W=j;if(cur)values()}).catch(()=>{});
 const values=()=>{const w=W[cur]||{};$("hp").textContent=w.leben||"noch unbekannt";$("val").textContent=w.geld||"noch unbekannt"};
